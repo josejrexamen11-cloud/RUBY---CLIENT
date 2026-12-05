@@ -77,6 +77,7 @@ import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.coroutine.Task
 import com.movtery.zalithlauncher.coroutine.TaskSystem
+import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.path.URL_ORIGINAL_PROJECT
 import com.movtery.zalithlauncher.setting.AllSettings
@@ -297,7 +298,9 @@ fun MainScreen(
                 onSkinsClick = {
                     screenBackStackModel.mainScreen.removeAndNavigateTo(
                         removes = screenBackStackModel.clearBeforeNavKeys,
-                        screenKey = NormalNavKey.CapeGallery
+                        screenKey = AccountsManager.currentAccountFlow.value?.let { account ->
+                            NormalNavKey.CapeGallery(account.uniqueUUID)
+                        } ?: NormalNavKey.AccountManager()
                     )
                 },
                 onAccountClick = {
