@@ -402,7 +402,11 @@ private fun <E: TitledNavKey> TopBar(
             Crossfade(
                 modifier = Modifier.constrainAs(title) {
                     centerVerticallyTo(parent)
-                    start.linkTo(backCenter.end, margin = 16.dp)
+                    if (inLauncherScreen) {
+                        centerHorizontallyTo(parent)
+                    } else {
+                        start.linkTo(backCenter.end, margin = 16.dp)
+                    }
                 },
                 targetState = parentRes to childRes
             ) { (parent, child) ->
@@ -412,12 +416,16 @@ private fun <E: TitledNavKey> TopBar(
 
                 if (parent == null) {
                     Column(
-                        verticalArrangement = Arrangement.Center
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         if (festivals.isEmpty()) {
                             Text(
                                 text = BuildKeys.LAUNCHER_IDENTIFIER,
-                                style = style,
+                                style = style.copy(
+                                    fontSize = 14.sp,
+                                    fontFeatureSettings = "\"smcp\""
+                                ),
                                 softWrap = softWarp,
                                 maxLines = maxLines
                             )
