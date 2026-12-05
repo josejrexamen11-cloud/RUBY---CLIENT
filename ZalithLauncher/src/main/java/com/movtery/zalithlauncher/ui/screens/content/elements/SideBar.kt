@@ -1,5 +1,5 @@
 /*
- * Star Client sidebar
+ * Star Client bottom navigation
  * Based on Zalith Launcher 2; licensed under GPL-3.0-or-later.
  */
 package com.movtery.zalithlauncher.ui.screens.content.elements
@@ -8,13 +8,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,39 +36,29 @@ fun SideBar(
     onAccountClick: () -> Unit
 ) {
     Surface(
-        modifier = modifier
-            .width(154.dp)
-            .fillMaxHeight()
-            .padding(start = 8.dp, top = 8.dp, bottom = 8.dp),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-        tonalElevation = 2.dp
+        modifier = modifier,
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+        tonalElevation = 3.dp
     ) {
-        Column(
+        Row(
             modifier = Modifier
-                .fillMaxHeight()
-                .padding(horizontal = 9.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 5.dp, vertical = 7.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "STAR CLIENT",
-                modifier = Modifier.padding(start = 10.dp, bottom = 10.dp),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                letterSpacing = 1.4.sp
-            )
-            SideBarItem("Play", R.drawable.ic_play_arrow_filled, selectedItem == "play", onPlayClick)
-            SideBarItem("Mods", R.drawable.ic_extension_outlined, selectedItem == "mods", onModsClick)
-            SideBarItem("Settings", R.drawable.ic_settings_filled, selectedItem == "settings", onSettingsClick)
-            SideBarItem("Skins", R.drawable.ic_person_outlined, selectedItem == "skins", onSkinsClick)
-            SideBarItem("Account", R.drawable.ic_person_outlined, selectedItem == "account", onAccountClick)
-            Spacer(modifier = Modifier.weight(1f))
+            BottomNavItem("Play", R.drawable.ic_play_arrow_filled, selectedItem == "play", onPlayClick)
+            BottomNavItem("Mods", R.drawable.ic_extension_outlined, selectedItem == "mods", onModsClick)
+            BottomNavItem("Settings", R.drawable.ic_settings_filled, selectedItem == "settings", onSettingsClick)
+            BottomNavItem("Skins", R.drawable.ic_person_outlined, selectedItem == "skins", onSkinsClick)
+            BottomNavItem("Account", R.drawable.ic_person_outlined, selectedItem == "account", onAccountClick)
         }
     }
 }
 
 @Composable
-private fun SideBarItem(
+private fun BottomNavItem(
     label: String,
     icon: Int,
     selected: Boolean,
@@ -80,17 +66,17 @@ private fun SideBarItem(
 ) {
     Surface(
         modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(13.dp))
+            .weight(1f)
+            .clip(RoundedCornerShape(15.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(13.dp),
-        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
-            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.22f)
+        shape = RoundedCornerShape(15.dp),
+        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+            else MaterialTheme.colorScheme.surface.copy(alpha = 0f)
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 13.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        Column(
+            modifier = Modifier.padding(horizontal = 2.dp, vertical = 7.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             Icon(
                 painter = painterResource(icon),
@@ -101,9 +87,11 @@ private fun SideBarItem(
             )
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelSmall,
+                fontSize = 10.sp,
                 color = if (selected) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f)
+                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f),
+                maxLines = 1
             )
         }
     }
