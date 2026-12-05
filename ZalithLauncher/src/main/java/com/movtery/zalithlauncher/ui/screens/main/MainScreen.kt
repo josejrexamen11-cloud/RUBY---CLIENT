@@ -276,7 +276,7 @@ fun MainScreen(
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 selectedItem = when (mainScreenKey) {
                     is NormalNavKey.LauncherMain, null -> "play"
-                    is NormalNavKey.VersionsManager -> "mods"
+                    is NormalNavKey.VersionsManager, is NestedNavKey.Download -> "mods"
                     is NestedNavKey.Settings -> "settings"
                     is NormalNavKey.CapeGallery -> "skins"
                     is NormalNavKey.AccountManager -> "account"
@@ -284,9 +284,8 @@ fun MainScreen(
                 },
                 onPlayClick = toMainScreen,
                 onModsClick = {
-                    screenBackStackModel.mainScreen.removeAndNavigateTo(
-                        removes = screenBackStackModel.clearBeforeNavKeys,
-                        screenKey = NormalNavKey.VersionsManager
+                    screenBackStackModel.navigateToDownload(
+                        targetScreen = screenBackStackModel.downloadModPackScreen
                     )
                 },
                 onSettingsClick = {
@@ -429,14 +428,7 @@ private fun <E: TitledNavKey> TopBar(
                                 maxLines = maxLines
                             )
                         }
-                        Text(
-                            modifier = Modifier.alpha(0.6f),
-                            text = stringResource(R.string.launcher_fork_subtitle),
-                            style = MaterialTheme.typography.labelSmall,
-                            softWrap = softWarp,
-                            maxLines = 1
-                        )
-                    }
+}
                 } else {
                     val titleText = if (child != null) {
                         androidText(parent, androidText(" - "), child)
