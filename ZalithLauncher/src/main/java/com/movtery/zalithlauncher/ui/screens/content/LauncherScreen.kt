@@ -257,15 +257,7 @@ private fun ContentMenu(
             }
         }
 
-        // Stats grid fills remaining space — no scroll
-        StatsGrid(
-            modifier = Modifier.weight(1f),
-            onNavigateToStats = onNavigateToStats,
-            onNavigateToPlayTimeStats = onNavigateToPlayTimeStats,
-            onNavigateToLog = onNavigateToLog
-        )
-
-        // Home page content below (only shown when configured)
+// Home page content below (only shown when configured)
         when (val state = pageState) {
             is HomePageState.Blank -> {}
             is HomePageState.Loading -> {
