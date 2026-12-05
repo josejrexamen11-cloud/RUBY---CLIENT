@@ -306,7 +306,7 @@ fun MainScreen(
                 onAccountClick = {
                     screenBackStackModel.mainScreen.removeAndNavigateTo(
                         removes = screenBackStackModel.clearBeforeNavKeys,
-                        screenKey = NormalNavKey.AccountManager
+                        screenKey = NormalNavKey.AccountManager()
                     )
                 }
             )
