@@ -48,11 +48,11 @@ fun SideBar(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            BottomNavItem("Play", R.drawable.ic_play_arrow_filled, selectedItem == "play", onPlayClick)
-            BottomNavItem("Mods", R.drawable.ic_extension_outlined, selectedItem == "mods", onModsClick)
-            BottomNavItem("Settings", R.drawable.ic_settings_filled, selectedItem == "settings", onSettingsClick)
-            BottomNavItem("Skins", R.drawable.ic_person_outlined, selectedItem == "skins", onSkinsClick)
-            BottomNavItem("Account", R.drawable.ic_person_outlined, selectedItem == "account", onAccountClick)
+            BottomNavItem("Play", R.drawable.ic_play_arrow_filled, selectedItem == "play", Modifier.weight(1f), onPlayClick)
+            BottomNavItem("Mods", R.drawable.ic_extension_outlined, selectedItem == "mods", Modifier.weight(1f), onModsClick)
+            BottomNavItem("Settings", R.drawable.ic_settings_filled, selectedItem == "settings", Modifier.weight(1f), onSettingsClick)
+            BottomNavItem("Skins", R.drawable.ic_person_outlined, selectedItem == "skins", Modifier.weight(1f), onSkinsClick)
+            BottomNavItem("Account", R.drawable.ic_person_outlined, selectedItem == "account", Modifier.weight(1f), onAccountClick)
         }
     }
 }
@@ -62,11 +62,11 @@ private fun BottomNavItem(
     label: String,
     icon: Int,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .clip(RoundedCornerShape(15.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(15.dp),
