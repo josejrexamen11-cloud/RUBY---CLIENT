@@ -67,6 +67,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -266,7 +269,6 @@ fun MainScreen(
                     is NormalNavKey.LauncherMain, null -> "play"
                     is NormalNavKey.VersionsManager, is NestedNavKey.Download -> "mods"
                     is NestedNavKey.Settings -> "settings"
-                    is NormalNavKey.CapeGallery -> "skins"
                     is NormalNavKey.AccountManager -> "account"
                     else -> ""
                 },
@@ -280,14 +282,6 @@ fun MainScreen(
                     screenBackStackModel.mainScreen.removeAndNavigateTo(
                         removes = screenBackStackModel.clearBeforeNavKeys,
                         screenKey = screenBackStackModel.settingsScreen
-                    )
-                },
-                onSkinsClick = {
-                    screenBackStackModel.mainScreen.removeAndNavigateTo(
-                        removes = screenBackStackModel.clearBeforeNavKeys,
-                        screenKey = AccountsManager.currentAccountFlow.value?.let { account ->
-                            NormalNavKey.CapeGallery(account.uniqueUUID)
-                        } ?: NormalNavKey.AccountManager()
                     )
                 },
                 onAccountClick = {
@@ -409,7 +403,10 @@ private fun <E: TitledNavKey> TopBar(
                     ) {
                         if (festivals.isEmpty()) {
                             Text(
-                                text = BuildKeys.LAUNCHER_IDENTIFIER.uppercase(),
+                                text = buildAnnotatedString {
+                                    withStyle(SpanStyle(color = Color(0xFFFFD700))) { append("STAR ") }
+                                    withStyle(SpanStyle(color = Color.White)) { append("CLIENT") }
+                                },
                                 style = style.copy(
                                     fontSize = 14.sp,
                                     fontFamily = FontFamily(Font(R.font.minecraft_ten)),
