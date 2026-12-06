@@ -320,6 +320,12 @@ fun AccountAvatar(
 ) {
     val chromaBrush = rememberChromaBrush()
     val useChroma = AllSettings.chromaMode.state != ChromaMode.NONE && account != null
+    val context = LocalContext.current
+    val skinPreview = remember(context) { PlayerSkin(context) }
+
+    DisposableEffect(skinPreview) {
+        onDispose { skinPreview.destroy() }
+    }
 
     Box(
         modifier = modifier
@@ -327,8 +333,8 @@ fun AccountAvatar(
             .clickable(onClick = onClick)
     ) {
         Column(
-            modifier = Modifier
-                .padding(all = 12.dp)
+            modifier = Modifier.padding(all = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (account != null) {
                 PlayerFace(
@@ -337,44 +343,33 @@ fun AccountAvatar(
                     avatarSize = avatarSize,
                     refreshKey = refreshKey
                 )
-            } else {
-                Icon(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .align(Alignment.CenterHorizontally),
-                    painter = painterResource(R.drawable.ic_add),
-                    contentDescription = null
-                )
-            }
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                text = account?.username ?: stringResource(R.string.account_add_new_account),
-                maxLines = 1,
-                style = MaterialTheme.typography.titleSmall.copy(
-                    brush = if (useChroma) chromaBrush else null
-                )
-            )
-            if (account != null) {
-                val context = LocalContext.current
-                val playTimeMs = AllSettings.playTime.state
-                
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                    text = account.username,
+                    maxLines = 1,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        brush = if (useChroma) chromaBrush else null
+                    )
+                )
+                val playTimeMs = AllSettings.playTime.state
+                Text(
                     text = getAccountTypeName(account),
                     style = MaterialTheme.typography.labelSmall
                 )
                 Text(
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
                     text = PlayTimeUtils.getRankName(context, playTimeMs),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
                     text = PlayTimeUtils.formatPlayTime(context, playTimeMs),
                     style = MaterialTheme.typography.labelSmall
+                )
+            } else {
+                AndroidView(
+                    modifier = Modifier.size(width = 180.dp, height = 220.dp),
+                    factory = { skinPreview.loadWebView(it) }
                 )
             }
         }
