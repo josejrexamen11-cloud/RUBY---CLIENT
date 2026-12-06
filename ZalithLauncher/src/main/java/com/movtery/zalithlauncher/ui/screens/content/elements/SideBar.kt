@@ -32,7 +32,6 @@ fun SideBar(
     onPlayClick: () -> Unit,
     onModsClick: () -> Unit,
     onSettingsClick: () -> Unit,
-    onSkinsClick: () -> Unit,
     onAccountClick: () -> Unit
 ) {
     Surface(
@@ -51,7 +50,6 @@ fun SideBar(
             BottomNavItem("Play", R.drawable.ic_play_arrow_filled, selectedItem == "play", Modifier.weight(1f), onPlayClick)
             BottomNavItem("Mods", R.drawable.ic_extension_outlined, selectedItem == "mods", Modifier.weight(1f), onModsClick)
             BottomNavItem("Settings", R.drawable.ic_settings_filled, selectedItem == "settings", Modifier.weight(1f), onSettingsClick)
-            BottomNavItem("Capes", R.drawable.ic_person_outlined, selectedItem == "skins", Modifier.weight(1f), onSkinsClick)
             BottomNavItem("Account", R.drawable.ic_person_outlined, selectedItem == "account", Modifier.weight(1f), onAccountClick)
         }
     }
