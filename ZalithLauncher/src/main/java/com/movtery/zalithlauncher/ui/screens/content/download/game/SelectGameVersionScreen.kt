@@ -129,9 +129,9 @@ private sealed interface VersionState {
  */
 private data class VersionFilter(
     val release: Boolean = true,
-    val snapshot: Boolean = false,
-    val aprilFools: Boolean = false,
-    val old: Boolean = false,
+    val snapshot: Boolean = true,
+    val aprilFools: Boolean = true,
+    val old: Boolean = true,
     val id: String = "",
 )
 
