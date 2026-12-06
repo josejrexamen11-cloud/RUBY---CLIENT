@@ -9,8 +9,8 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
@@ -19,7 +19,5 @@
 package com.movtery.zalithlauncher.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.font.FontFamily
 
-// Minecraft-style monospace fallback until the bundled Minecraft Ten font asset is added.
-val AppTypography = Typography(defaultFontFamily = FontFamily.Monospace)
+val AppTypography = Typography()
