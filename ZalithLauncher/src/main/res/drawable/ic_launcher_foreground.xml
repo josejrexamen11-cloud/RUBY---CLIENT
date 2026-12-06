@@ -1,15 +1,5 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:pathData="M24,20 H84 V36 H42 V44 H72 V64 H42 V72 H84 V88 H24 V72 H66 V64 H36 V44 H66 V36 H24 Z"
-        android:fillColor="#FFFFC400"
-        android:strokeColor="#FFFFF2A6"
-        android:strokeWidth="2"
-        android:strokeLineJoin="miter"/>
-    <path
-        android:pathData="M78,12 H86 V20 H78 Z M86,20 H94 V28 H86 Z M70,20 H78 V28 H70 Z M78,28 H86 V36 H78 Z"
-        android:fillColor="#FFFFF4A0"/>
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_art"
+    android:gravity="center"
+    android:filter="true" />
