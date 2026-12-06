@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "starclient",
+  "version": "${version}",
+  "name": "Star Client",
+  "description": "Star Client in-game click GUI and client-side module framework.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.starclient.StarClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
