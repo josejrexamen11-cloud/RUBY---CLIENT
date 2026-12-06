@@ -408,7 +408,7 @@ private fun <E: TitledNavKey> TopBar(
                                     withStyle(SpanStyle(color = Color.White)) { append("CLIENT") }
                                 },
                                 style = style.copy(
-                                    fontSize = 14.sp,
+                                    fontSize = 22.sp,
                                     fontFamily = FontFamily(Font(R.font.minecraft_ten)),
                                     fontWeight = FontWeight.Bold,
                                     fontFeatureSettings = "\"smcp\""
