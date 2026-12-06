@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 
 public final class StarClickGui extends Screen {
     private static final int PANEL_WIDTH = 330;
-    private static final int PANEL_HEIGHT = 250;
+    private static final int PANEL_HEIGHT = 285;
     private static final int RED = 0xFFE23B45;
     private static final int PANEL = 0xF018181C;
     private static final int CARD = 0xFF24242B;
