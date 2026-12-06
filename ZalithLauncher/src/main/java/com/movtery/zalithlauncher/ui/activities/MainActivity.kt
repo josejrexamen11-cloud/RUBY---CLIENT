@@ -497,7 +497,6 @@ class MainActivity : BaseAppCompatActivity() {
                     }
                 )
 
-                PlayerNoticeDialog()
             }
         }
     }
