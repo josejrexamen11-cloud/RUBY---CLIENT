@@ -19,5 +19,7 @@
 package com.movtery.zalithlauncher.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.FontFamily
 
-val AppTypography = Typography()
+// Minecraft-style monospace fallback until the bundled Minecraft Ten font asset is added.
+val AppTypography = Typography(defaultFontFamily = FontFamily.Monospace)
