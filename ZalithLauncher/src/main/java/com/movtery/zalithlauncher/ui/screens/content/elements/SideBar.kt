@@ -30,6 +30,7 @@ fun SideBar(
     modifier: Modifier = Modifier,
     selectedItem: String,
     onPlayClick: () -> Unit,
+    onVersionsClick: () -> Unit,
     onModsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onAccountClick: () -> Unit
@@ -48,6 +49,7 @@ fun SideBar(
             verticalAlignment = Alignment.CenterVertically
         ) {
             BottomNavItem("Play", R.drawable.ic_play_arrow_filled, selectedItem == "play", Modifier.weight(1f), onPlayClick)
+            BottomNavItem("Versions", R.drawable.ic_download, selectedItem == "versions", Modifier.weight(1f), onVersionsClick)
             BottomNavItem("Mods", R.drawable.ic_extension_outlined, selectedItem == "mods", Modifier.weight(1f), onModsClick)
             BottomNavItem("Settings", R.drawable.ic_settings_filled, selectedItem == "settings", Modifier.weight(1f), onSettingsClick)
             BottomNavItem("Account", R.drawable.ic_person_outlined, selectedItem == "account", Modifier.weight(1f), onAccountClick)
