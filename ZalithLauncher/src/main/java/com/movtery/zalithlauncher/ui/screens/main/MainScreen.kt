@@ -267,12 +267,18 @@ fun MainScreen(
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 selectedItem = when (mainScreenKey) {
                     is NormalNavKey.LauncherMain, null -> "play"
-                    is NormalNavKey.VersionsManager, is NestedNavKey.Download -> "mods"
+                    is NestedNavKey.Download -> if (screenBackStackModel.downloadScreen.currentKey == screenBackStackModel.downloadGameScreen.currentKey) "versions" else "mods"
+                    is NormalNavKey.VersionsManager -> "versions"
                     is NestedNavKey.Settings -> "settings"
                     is NormalNavKey.AccountManager -> "account"
                     else -> ""
                 },
                 onPlayClick = toMainScreen,
+                onVersionsClick = {
+                    screenBackStackModel.navigateToDownload(
+                        targetScreen = screenBackStackModel.downloadGameScreen
+                    )
+                },
                 onModsClick = {
                     screenBackStackModel.navigateToDownload(
                         targetScreen = screenBackStackModel.downloadModPackScreen
